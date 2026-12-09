@@ -1,8 +1,8 @@
 schema_version: 1
 
 context:
-  version: "0.3.0"
-  build: 1
+  version: "0.4.1"
+  build: 0
 
 package:
   name: cupdlpx
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/c/cupdlpx/cupdlpx-${{ version }}.tar.gz
-  sha256: 5f6175d244a4a2985bb4454dc908405d3bb0afd3f5755c6c64e4076b1af45fc4
+  sha256: 3ad449d5d91e52ce834ea5154beb5bb7c0e7a8f8e1721bcefd8ed7d7b3e8e0f3
 
 build:
   # Based on learnings from https://github.com/conda-forge/jaxlib-feedstock/blob/1b2b3761e145824a6d7a0bfb638344e1135a583d/recipe/recipe.yaml
@@ -60,7 +60,7 @@ build:
 requirements:
   build:
     # CMake 4.5.0 fails to link the CUDA static library on Linux
-    - cmake >=3.20,<4.5
+    - cmake >=3.24,<4.5
     - if: win
       then: ninja
       else: make
@@ -73,12 +73,13 @@ requirements:
         - cuda-version ==${{ cuda_compiler_version }}
   host:
     - python
-    - scikit-build-core >=0.9.0
+    - scikit-build-core >=1.0
     - pybind11 >=2.11.0
     - zlib
     - pip
     - if: cuda_compiler_version != "None"
       then:
+        - cuda-cudart-dev
         - libcublas-dev
         - libcusparse-dev
         - cuda-nvcc-tools
@@ -90,15 +91,11 @@ requirements:
     - if: cuda_compiler_version != "None"
       then:
         - __cuda
-        - cuda-toolkit
+        - cuda-cudart
         - ${{ pin_compatible('cuda-version', upper_bound='x', lower_bound='x') }}
 
 
   ignore_run_exports:
-    # Ignore run exports from CUDA libraries in the host section
-    from_package:
-      - libcublas-dev
-      - libcusparse-dev
     # Ignore cuda-version directly. Do not ignore from {{ compiler('cuda') }}
     # because this package has other exports
     by_name:
