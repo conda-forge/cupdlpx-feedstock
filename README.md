@@ -188,5 +188,6 @@ Feedstock Maintainers
 =====================
 
 * [@LucasBoTang](https://github.com/LucasBoTang/)
+* [@ZedongPeng](https://github.com/ZedongPeng/)
 * [@brynpickering](https://github.com/brynpickering/)
 
